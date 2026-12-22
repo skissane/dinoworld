@@ -26,7 +26,7 @@ public final class ModEntities {
                             .defaultAttributes(Triceratops::createAttributes)
                             .spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                                     Animal::checkAnimalSpawnRules))
-                    .sized(1.8f, 1.9f)
+                    .sized(2.7f, 2.85f)
                     .clientTrackingRange(10)
                     .build(TRICERATOPS_KEY));
 

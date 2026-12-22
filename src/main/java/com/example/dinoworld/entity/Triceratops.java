@@ -26,6 +26,9 @@ import org.jspecify.annotations.Nullable;
  * A herbivore that wanders in herds, can be tempted and bred with wheat, and charges whatever hurts it.
  */
 public class Triceratops extends Animal {
+    /** Baby size relative to an adult. This makes a baby's hitbox about 0.45 x 0.475 blocks, the size of a rabbit. */
+    private static final float BABY_SCALE = 1.0f / 6.0f;
+
     public Triceratops(EntityType<? extends Animal> type, Level level) {
         super(type, level);
     }
@@ -37,6 +40,12 @@ public class Triceratops extends Animal {
                 .add(Attributes.ATTACK_DAMAGE, 6.0)
                 .add(Attributes.ATTACK_KNOCKBACK, 1.5)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.6);
+    }
+
+    // Scales the hitbox and, through the render state, the model and shadow.
+    @Override
+    public float getAgeScale() {
+        return this.isBaby() ? BABY_SCALE : 1.0f;
     }
 
     @Override
