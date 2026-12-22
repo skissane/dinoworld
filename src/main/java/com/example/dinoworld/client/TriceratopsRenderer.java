@@ -11,9 +11,12 @@ import net.minecraft.resources.Identifier;
 
 public class TriceratopsRenderer extends MobRenderer<Triceratops, LivingEntityRenderState, TriceratopsModel> {
     private static final Identifier TEXTURE = DinoWorld.id("textures/entity/triceratops.png");
+    /** Adult size relative to the geometry file. If this changes, change the hitbox in {@code ModEntities} to match. */
+    private static final float MODEL_SCALE = 1.5f;
+    private static final float SHADOW_RADIUS = 1.3f;
 
     public TriceratopsRenderer(EntityRendererProvider.Context context) {
-        super(context, new TriceratopsModel(context.bakeLayer(DinoWorldClient.TRICERATOPS_LAYER)), 1.0f);
+        super(context, new TriceratopsModel(context.bakeLayer(DinoWorldClient.TRICERATOPS_LAYER)), SHADOW_RADIUS);
     }
 
     @Override
@@ -28,8 +31,7 @@ public class TriceratopsRenderer extends MobRenderer<Triceratops, LivingEntityRe
 
     @Override
     protected void scale(LivingEntityRenderState state, PoseStack poseStack) {
-        if (state.isBaby) {
-            poseStack.scale(0.5f, 0.5f, 0.5f);
-        }
+        float scale = MODEL_SCALE * state.ageScale;
+        poseStack.scale(scale, scale, scale);
     }
 }
